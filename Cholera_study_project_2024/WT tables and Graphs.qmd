@@ -1,0 +1,36 @@
+---
+title: "Water Treatment Manuscript"
+author: "Alex Thawani"
+format: docx
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(gtsummary)
+```
+
+```{r}
+df <- read_csv("/Users/alex/Documents/GitHub/R_Projects/Cholera_study_project_2024/water_treatment.csv",show_col_types = FALSE)
+```
+
+## Demographics
+
+```{r}
+df |> 
+  select("age_group", "sex", "level_education", "ethnicity", "religion", 
+         "water_treatment_category", "health_risk_associated_with_drinking_untreated_water",
+         "treat_drinking_water", "difficulties_accessing_water_treatment_products",
+         "often_treat_water", "drinking_water_treated", "traditional_beliefs_binary") |> 
+  tbl_strata(
+    strata = c(water_treatment_category, sex),  # Stratify by both variables
+    ~ tbl_summary(
+        data = .,
+        missing = "no"
+      ) |> 
+      add_ci() )
+
+```
+
+```         
+```
